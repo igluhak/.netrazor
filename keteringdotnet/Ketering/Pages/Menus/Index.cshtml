@@ -1,0 +1,31 @@
+@page
+@model Ketering.Pages.Menus.IndexModel
+@{
+    ViewData["Title"] = "Meniji";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4 text-restaurant-dark"><i class="bi bi-egg-fried me-2"></i>Naši Meniji</h1>
+    <p class="lead text-muted">Otkrijte vrhunske menije prilagođene vašim potrebama</p>
+    <div class="mt-4">
+        <a asp-page="Create" class="btn btn-elegant me-2"><i class="bi bi-plus-circle-fill me-2"></i>Dodaj novi meni</a>
+        <a asp-page="FilterByPackage" class="btn btn-outline-elegant me-2"><i class="bi bi-funnel-fill me-2"></i>Filter po paketu</a>
+        <a asp-page="SortedByPrice" class="btn btn-outline-elegant"><i class="bi bi-cash-stack me-2"></i>Sortiraj po cijeni</a>
+    </div>
+</div>
+
+@if (Model.Meniji != null && Model.Meniji.Any())
+{
+    <div class="row g-4">
+        @foreach (var meni in Model.Meniji)
+        {
+            <div class="col-md-4 mb-4">
+                @await Html.PartialAsync("~/Pages/Shared/_MenuCard.cshtml", meni)
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>Nema dostupnih menija.</p>
+}

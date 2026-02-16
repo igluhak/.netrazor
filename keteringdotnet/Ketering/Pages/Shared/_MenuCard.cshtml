@@ -1,0 +1,20 @@
+@model Ketering.Models.Meni
+
+<div class="card menu-card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Naziv</h5>
+        <div class="price">@Model.CijenaPoOsobi €</div>
+        <p class="card-text text-muted">@Model.Opis</p>
+        <div class="menu-details mb-3">
+            <small class="text-muted d-block"><i class="bi bi-cup-straw me-2"></i>@Model.Predjelo</small>
+            <small class="text-muted d-block"><i class="bi bi-award-fill me-2"></i>@Model.GlavnoJelo</small>
+            <small class="text-muted d-block"><i class="bi bi-balloon-heart-fill me-2"></i>@Model.Desert</small>
+            <small class="text-muted d-block"><i class="bi bi-cup-hot-fill me-2"></i>@Model.Pice</small>
+        </div>
+        <div class="btn-group w-100">
+            <a asp-page="/Menus/Details" asp-route-id="@Model.Id" class="btn btn-elegant btn-sm">Detalji</a>
+            <a asp-page="/Menus/Edit" asp-route-id="@Model.Id" class="btn btn-outline-elegant btn-sm">Uredi</a>
+            <a asp-page="/Menus/Delete" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-sm">Obriši</a>
+        </div>
+    </div>
+</div>

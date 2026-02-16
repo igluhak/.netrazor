@@ -1,0 +1,33 @@
+@page "{id:int}"
+@model Ketering.Pages.Pakets.EditModel
+@{
+    ViewData["Title"] = "Uredi paket";
+}
+
+<h2>Uredi paket</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Paket.Id" />
+    <div class="form-group">
+        <label asp-for="Paket.Naziv"></label>
+        <input asp-for="Paket.Naziv" class="form-control" />
+        <span asp-validation-for="Paket.Naziv" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Paket.Opis"></label>
+        <input asp-for="Paket.Opis" class="form-control" />
+        <span asp-validation-for="Paket.Opis" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Paket.BrojMenija"></label>
+        <input asp-for="Paket.BrojMenija" class="form-control" />
+        <span asp-validation-for="Paket.BrojMenija" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Paket.DodatneUsluge"></label>
+        <input asp-for="Paket.DodatneUsluge" class="form-control" />
+        <span asp-validation-for="Paket.DodatneUsluge" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-warning">Spremi</button>
+    <a asp-page="Index" class="btn btn-secondary">Odustani</a>
+</form>

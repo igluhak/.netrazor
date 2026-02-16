@@ -1,0 +1,32 @@
+@page
+@model Ketering.Pages.Pakets.CreateModel
+@{
+    ViewData["Title"] = "Dodaj novi paket";
+}
+
+<h2>Dodaj novi paket</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Paket.Naziv"></label>
+        <input asp-for="Paket.Naziv" class="form-control" />
+        <span asp-validation-for="Paket.Naziv" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Paket.Opis"></label>
+        <input asp-for="Paket.Opis" class="form-control" />
+        <span asp-validation-for="Paket.Opis" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Paket.BrojMenija"></label>
+        <input asp-for="Paket.BrojMenija" class="form-control" />
+        <span asp-validation-for="Paket.BrojMenija" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Paket.DodatneUsluge"></label>
+        <input asp-for="Paket.DodatneUsluge" class="form-control" />
+        <span asp-validation-for="Paket.DodatneUsluge" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Spremi</button>
+    <a asp-page="Index" class="btn btn-secondary">Odustani</a>
+</form>

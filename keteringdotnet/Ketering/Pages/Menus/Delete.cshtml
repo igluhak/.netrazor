@@ -1,0 +1,72 @@
+@page "{id:int}"
+@model Ketering.Pages.Menus.DeleteModel
+@{
+    ViewData["Title"] = "Obriši meni";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">Obriši meni</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h4 class="alert-heading">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Upozorenje
+                </h4>
+                <p class="mb-0">
+                    Da li sigurno želite obrisati meni <strong>"@Model.Meni?.Naziv"</strong>?
+                </p>
+                <small class="text-muted">Ova akcija se ne može poništiti.</small>
+            </div>
+
+            <dl class="row mt-3">
+                <dt class="col-sm-3">Naziv:</dt>
+                <dd class="col-sm-9">@Model.Meni?.Naziv</dd>
+
+                <dt class="col-sm-3">Opis:</dt>
+                <dd class="col-sm-9">@Model.Meni?.Opis</dd>
+
+                <dt class="col-sm-3">Cijena po osobi:</dt>
+                <dd class="col-sm-9">@Model.Meni?.CijenaPoOsobi €</dd>
+
+                <dt class="col-sm-3">Minimalan broj osoba:</dt>
+                <dd class="col-sm-9">@Model.Meni?.MinimalniBrojOsoba</dd>
+
+                @if (!string.IsNullOrEmpty(Model.Meni?.Predjelo))
+                {
+                    <dt class="col-sm-3">Predjelo:</dt>
+                    <dd class="col-sm-9">@Model.Meni?.Predjelo</dd>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Meni?.GlavnoJelo))
+                {
+                    <dt class="col-sm-3">Glavno jelo:</dt>
+                    <dd class="col-sm-9">@Model.Meni?.GlavnoJelo</dd>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Meni?.Desert))
+                {
+                    <dt class="col-sm-3">Desert:</dt>
+                    <dd class="col-sm-9">@Model.Meni?.Desert</dd>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Meni?.Pice))
+                {
+                    <dt class="col-sm-3">Piće:</dt>
+                    <dd class="col-sm-9">@Model.Meni?.Pice</dd>
+                }
+            </dl>
+
+            <form method="post" class="mt-4">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash3-fill me-2"></i>Da, obriši meni
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle-fill me-2"></i>Odustani
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

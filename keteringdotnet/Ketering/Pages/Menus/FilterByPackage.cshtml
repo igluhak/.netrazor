@@ -1,0 +1,52 @@
+@page
+@model Ketering.Pages.Menus.FilterByPackageModel
+@{
+    ViewData["Title"] = "Meniji po paketu";
+}
+
+<div class="text-center mb-4">
+    <h2 class="text-restaurant-dark"><i class="bi bi-funnel-fill me-2"></i>Meniji po paketu</h2>
+    <p class="text-muted">Izaberite paket za pregled menija</p>
+</div>
+
+<div class="row justify-content-center mb-4">
+    <div class="col-md-6">
+        <form method="get">
+            <div class="form-group">
+                <label for="paketId" class="form-label">Izaberite paket:</label>
+                <select name="paketId" class="form-control" onchange="this.form.submit()">
+                    <option value="">Izaberite paket</option>
+                    @foreach (var paket in Model.Paketi)
+                    {
+                        var selectedAttribute = Model.SelectedPaketId == paket.Id ? "selected" : "";
+                        <option value="@paket.Id" selected="@(selectedAttribute)">@paket.Naziv</option>
+                    }
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.Meniji != null && Model.Meniji.Any())
+{
+    <div class="row g-4">
+        @foreach (var meni in Model.Meniji)
+        {
+            <div class="col-md-4 mb-4">
+                @await Html.PartialAsync("~/Pages/Shared/_MenuCard.cshtml", meni)
+            </div>
+        }
+    </div>
+}
+else if (Model.SelectedPaketId.HasValue)
+{
+    <div class="text-center">
+        <p class="text-muted"><i class="bi bi-pencil me-2"></i>Nema menija za izabrani paket.</p>
+    </div>
+}
+else
+{
+    <div class="text-center">
+        <p class="text-muted"><i class="bi bi-hand-index-thumb me-2"></i>Izaberite paket da vidite menije.</p>
+    </div>
+}

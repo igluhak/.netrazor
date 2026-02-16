@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ketering Elite - Profesionalne usluge cateringa za nezaboravne događaje u Sarajevu" />
+    <meta name="keywords" content="ketering, catering, Sarajevo, događaji, hrana, usluge" />
+    <title>@ViewData["Title"] - Ketering Elite</title>
+    
+    <link rel="preload" href="~/css/site.css" as="style">
+    <link rel="preload" href="~/js/site.js" as="script">
+    
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Ketering.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Modern Loader -->
+    <div class="loader-wrapper" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h5><i class="bi bi-egg-fried me-2"></i>Ketering Elite</h5>
+            <p>Učitavanje...</p>
+        </div>
+    </div>
+    
+    <header>
+        @await Html.PartialAsync("_Navigation")
+    </header>
+    
+    <div class="main-wrapper">
+        <main role="main" class="main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

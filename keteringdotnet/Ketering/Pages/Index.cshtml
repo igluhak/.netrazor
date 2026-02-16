@@ -1,0 +1,160 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Ketering Elite - Luksuzne Usluge Cateringa";
+}
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content text-center">
+            <div class="hero-badge mb-3">
+                <span class="badge-text">Premium Catering Services</span>
+            </div>
+            <h1 class="display-1 hero-title mb-4">Ketering Elite</h1>
+            <p class="lead hero-subtitle mb-4">Profesionalne usluge cateringa za nezaboravne događaje</p>
+            <p class="hero-description mb-5">Doživite savršenu kombinaciju ukusa, elegancije i profesionalnosti</p>
+            <div class="hero-buttons">
+                <a asp-page="/Menus/Index" class="btn btn-elegant btn-lg me-3">
+                    <i class="bi bi-book-fill me-2"></i>Pogledaj Menije
+                </a>
+                <a asp-page="/Pakets/Index" class="btn btn-outline-elegant btn-lg">
+                    <i class="bi bi-gift-fill me-2"></i>Naši Paketi
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Zašto odabrati nas?</h2>
+            <p class="section-subtitle">Pružamo vrhunsku uslugu koja će vaš događaj učiniti nezaboravnim</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-egg-fried feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Vrhunski Meniji</h3>
+                    <p class="feature-description">Kreativni i ukusni meniji prilagođeni vašim potrebama, izrađeni od najkvalitetnijih sastojaka.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-calendar-event feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Posebni Događaji</h3>
+                    <p class="feature-description">Od intimnih proslava do velikih korporativnih događaja - svaki detalj je besprijekoran.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-award-fill feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Profesionalna Usluga</h3>
+                    <p class="feature-description">Iskusno i ljubazno osoblje koje će se pobrinuti da vaš događaj bude savršen.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Zadovoljnih klijenata</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Uspješnih događaja</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Različitih menija</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Godina iskustva</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Naše usluge</h2>
+            <p class="section-subtitle">Prilagođene opcije za svaku priliku</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="service-card">
+                    <div class="service-header">
+                        <span class="service-icon"><i class="bi bi-briefcase-fill"></i></span>
+                        <h3>Korporativni događaji</h3>
+                    </div>
+                    <p>Profesionalna organizacija poslovnih ručkova, konferencija i team building događaja sa posebnom pažnjom na detalje.</p>
+                    <ul class="service-list">
+                        <li>Poslovni ručkovi i večere</li>
+                        <li>Konferencije i seminari</li>
+                        <li>Team building događaji</li>
+                        <li>Kokteli i promocije</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="service-card">
+                    <div class="service-header">
+                        <span class="service-icon"><i class="bi bi-heart-fill"></i></span>
+                        <h3>Privatne proslave</h3>
+                    </div>
+                    <p>Od vjenčanja do rođendana - stvaramo nezaboravne trenutke sa luksuznom hranom i vrhunskom uslugom.</p>
+                    <ul class="service-list">
+                        <li>Vjenčanja i godišnjice</li>
+                        <li>Rođendanske proslave</li>
+                        <li>Krštenja i pričesti</li>
+                        <li>Porodična okupljanja</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="cta-card">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="cta-title">Spremni za nezaboravan događaj?</h2>
+                    <p class="cta-description">Kontaktirajte nas danas i dozvolite nam da vaš događaj učinimo posebnim</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a asp-page="/Menus/Index" class="btn btn-elegant btn-lg">
+                        <i class="bi bi-arrow-right-circle-fill me-2"></i>Započnite sada
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

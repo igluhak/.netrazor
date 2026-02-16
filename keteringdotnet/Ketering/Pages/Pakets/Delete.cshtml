@@ -1,0 +1,60 @@
+@page "{id:int}"
+@model Ketering.Pages.Pakets.DeleteModel
+@{
+    ViewData["Title"] = "Obriši paket";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">Obriši paket</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h4 class="alert-heading">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Upozorenje
+                </h4>
+                <p class="mb-2">Da li sigurno želite obrisati paket <strong>"@Model.Paket?.Naziv"</strong>?</p>
+                <p class="mb-0"><small>@Model.Paket?.Opis</small></p>
+            </div>
+
+            @if (Model.RelatedMenuCount > 0)
+            {
+                <div class="alert alert-info">
+                    <h5 class="alert-heading">
+                        <i class="bi bi-info-circle-fill me-2"></i>Informacija
+                    </h5>
+                    <p class="mb-0">
+                        Ovaj paket ima <strong>@Model.RelatedMenuCount @(Model.RelatedMenuCount == 1 ? "povezan meni" : "povezanih menija")</strong>.
+                        Ovi meniji će biti uklanjeni iz paketa, ali neće biti obrisani.
+                    </p>
+                </div>
+            }
+
+            <dl class="row mt-3">
+                <dt class="col-sm-3">Naziv:</dt>
+                <dd class="col-sm-9">@Model.Paket?.Naziv</dd>
+
+                <dt class="col-sm-3">Opis:</dt>
+                <dd class="col-sm-9">@Model.Paket?.Opis</dd>
+
+                <dt class="col-sm-3">Broj menija:</dt>
+                <dd class="col-sm-9">@Model.Paket?.BrojMenija</dd>
+
+                <dt class="col-sm-3">Dodatne usluge:</dt>
+                <dd class="col-sm-9">@Model.Paket?.DodatneUsluge</dd>
+            </dl>
+
+            <form method="post" class="mt-4">
+                <input type="hidden" asp-for="Paket.Id" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash3-fill me-2"></i>Da, obriši paket
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle-fill me-2"></i>Odustani
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
